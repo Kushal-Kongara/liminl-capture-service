@@ -17,31 +17,41 @@ export function MessageVoiceInput({
 
   if (!supported) return null;
 
+  function handleClick() {
+    if (listening) {
+      stop();
+      return;
+    }
+    onListenStart?.();
+    toggle(onTranscript);
+  }
+
   return (
     <div className="flex flex-col items-end gap-1">
       <button
         type="button"
         disabled={disabled}
-        onClick={() => {
-          if (listening) stop();
-          else {
-            onListenStart?.();
-            toggle(onTranscript);
-          }
-        }}
-        className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-50 ${
+        onClick={handleClick}
+        className={`flex items-center justify-center rounded-full border font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-50 ${
           listening
-            ? "border-red-200 bg-red-50 text-red-600 ring-2 ring-red-200/60"
-            : "border-slate-200 bg-white text-slate-600 hover:border-primary/30 hover:bg-blue-50 hover:text-primary"
+            ? "h-9 gap-1.5 border-red-300 bg-red-500 px-3 text-xs text-white shadow-sm ring-2 ring-red-200/60 hover:bg-red-600"
+            : "h-10 w-10 border-slate-200 bg-white text-slate-600 hover:border-primary/30 hover:bg-blue-50 hover:text-primary"
         }`}
         aria-label={listening ? "Stop voice input" : "Start voice input"}
         title={listening ? "Stop listening" : "Speak your message"}
       >
         {listening ? (
-          <span className="relative flex h-3 w-3">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
-            <span className="relative inline-flex h-3 w-3 rounded-full bg-red-500" />
-          </span>
+          <>
+            <svg
+              className="h-3.5 w-3.5 shrink-0"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden
+            >
+              <rect x="6" y="6" width="12" height="12" rx="1" />
+            </svg>
+            <span>Stop</span>
+          </>
         ) : (
           <svg
             className="h-5 w-5"

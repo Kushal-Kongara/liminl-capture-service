@@ -96,7 +96,7 @@ export function MessageCaptureCard() {
       </label>
       <div className="relative">
         <textarea
-          className={`w-full resize-none rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 pr-14 text-slate-900 placeholder-slate-400 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary ${
+          className={`w-full resize-none rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 pr-16 text-slate-900 placeholder-slate-400 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary ${
             hasResults ? "min-h-[80px] text-sm" : "min-h-[120px] text-base"
           }`}
           rows={hasResults ? 3 : 4}
