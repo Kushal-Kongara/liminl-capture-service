@@ -64,7 +64,8 @@ Claude prompt templates used by the Liminl Capture Service.
     "location": "...",
     "past_roles": [{ "title": "...", "company": "...", "duration": "...", "location": "..." }],
     "skills": ["..."],
-    "education": [{ "school": "...", "degree": "...", "field": "...", "dates": "..." }]
+    "education": [{ "school": "...", "degree": "...", "field": "...", "dates": "..." }],
+    "avatar_bbox": { "left": 0.0–1.0, "top": 0.0–1.0, "width": 0.0–1.0, "height": 0.0–1.0 } (optional, model only)
   },
   "follow_up_questions": ["..."],
   "confidence": 0.0–1.0,
@@ -81,6 +82,7 @@ Claude prompt templates used by the Liminl Capture Service.
 - **Strict sourcing rules for `skills`** — extracted from the Skills section, headline, About section, or experience descriptions. Not inferred from sidebar content, ads, or unrelated page elements
 - **Personalized follow-up questions** — must reference specific facts from the profile (company names, role transitions, skills, education). Generic questions ("What are your career goals?") are explicitly disallowed
 - **Too-thin profiles** — if the profile lacks enough background for meaningful questions, `follow_up_questions` returns `[]` with an explanation
+- **Profile photo bbox** — for usable/too-thin LinkedIn screenshots, the model may return normalized `avatar_bbox` for the circular header photo; the API crops it server-side into `profile.avatar_url` (bbox is not returned to clients)
 - **Graceful failure cases** — blurry, cropped, non-LinkedIn, and unknown images all return `success: false` with a clear `error` and empty arrays; no partial or invented data
 
 **`success` field rules:**

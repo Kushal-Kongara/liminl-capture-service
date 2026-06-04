@@ -1,4 +1,5 @@
 import { JsonBlock } from "@/components/ui/JsonBlock";
+import { RawDataAccordion } from "@/components/ui/CapturePrimitives";
 import type { ProfileAnalysisResponse } from "@/types/capture";
 import type { QuestionState } from "./FollowUpQuestions";
 
@@ -26,11 +27,8 @@ export function EnrichedContextPreview({
   };
 
   return (
-    <details>
-      <summary className="cursor-pointer text-xs text-slate-400 hover:text-slate-600">
-        Enriched context preview
-      </summary>
+    <RawDataAccordion label="View enriched context">
       <JsonBlock data={enrichedContext} />
-    </details>
+    </RawDataAccordion>
   );
 }

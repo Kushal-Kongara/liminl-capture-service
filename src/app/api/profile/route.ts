@@ -1,4 +1,5 @@
 import { getAnthropicClient, MODEL } from "@/lib/anthropic";
+import { cropAvatarToDataUrl, normalizeAvatarBbox } from "@/lib/cropAvatar";
 import { safeParseJson } from "@/lib/json";
 import { PROFILE_SYSTEM_PROMPT } from "@/prompts/profilePrompt";
 import type { ProfileAnalysisResponse } from "@/types/capture";
@@ -139,6 +140,21 @@ export async function POST(request: Request) {
   if (!parsed.is_linkedin_profile || UNUSABLE.includes(parsed.usability)) {
     parsed.success = false;
     parsed.follow_up_questions = [];
+  }
+
+  const bbox = normalizeAvatarBbox(parsed.profile.avatar_bbox);
+  delete parsed.profile.avatar_bbox;
+
+  const canCropAvatar =
+    parsed.is_linkedin_profile &&
+    parsed.success &&
+    bbox !== null;
+
+  if (canCropAvatar && bbox) {
+    const avatarUrl = await cropAvatarToDataUrl(buffer, bbox);
+    if (avatarUrl) {
+      parsed.profile.avatar_url = avatarUrl;
+    }
   }
 
   return Response.json(parsed);

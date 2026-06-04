@@ -87,6 +87,8 @@ Converts a natural language message into a structured action using Claude.
 
 Analyzes a LinkedIn profile screenshot using Claude vision and returns structured profile data.
 
+When the model detects a visible profile header photo, the server crops that region from the upload (via `sharp`) and returns `profile.avatar_url` as a JPEG data URL (~192px). If no photo is visible or cropping fails, `avatar_url` is omitted and the UI falls back to initials.
+
 **Request**
 
 `multipart/form-data`
@@ -114,7 +116,8 @@ Analyzes a LinkedIn profile screenshot using Claude vision and returns structure
     "skills": ["Product Strategy", "Roadmapping", "User Research"],
     "education": [
       { "school": "Stanford University", "degree": "BS", "field": "Computer Science", "dates": "2012–2016" }
-    ]
+    ],
+    "avatar_url": "data:image/jpeg;base64,..."
   },
   "follow_up_questions": [
     "You moved from Figma to Notion — what drew you to the switch?",

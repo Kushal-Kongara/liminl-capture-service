@@ -1,45 +1,90 @@
-import { ConfidenceBadge } from "@/components/ui/Badge";
+import { getIntentStyle } from "@/components/ui/CapturePrimitives";
+import { FieldIcon } from "@/components/ui/FieldIcon";
 import type { MessageActionResponse } from "@/types/capture";
 
-export function MessageResult({ result }: { result: MessageActionResponse }) {
+function formatIntentTitle(intent: string): string {
+  return intent
+    .split("_")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+function IntentVerifiedBadge({ success }: { success: boolean }) {
+  if (!success) {
+    return (
+      <span
+        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-500 text-white"
+        aria-label="Action failed"
+      >
+        <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </span>
+    );
+  }
+
   return (
-    <div className="rounded-lg border border-slate-100 bg-slate-50 p-4 space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-[#106bf0]">
-          {result.intent}
-        </span>
-        <div className="flex items-center gap-2">
-          <ConfidenceBadge value={result.confidence} />
-          <span
-            className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-              result.success
-                ? "bg-green-100 text-green-700"
-                : "bg-red-100 text-red-700"
-            }`}
-          >
-            {result.success ? "success" : "failed"}
-          </span>
-        </div>
-      </div>
+    <span
+      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white"
+      aria-label="Action succeeded"
+    >
+      <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
+  );
+}
 
-      <p className="text-sm text-gray-700">{result.explanation}</p>
+function ConfidencePill({ value }: { value: number }) {
+  const pct = Math.round(value * 100);
+  return (
+    <span className="shrink-0 rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600">
+      {pct}% confidence
+    </span>
+  );
+}
 
-      {Object.keys(result.params).length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {Object.entries(result.params).map(([k, v]) => (
-            <span
-              key={k}
-              className="rounded border border-slate-200 bg-white px-2 py-0.5 text-xs text-slate-600"
-            >
-              <span className="font-medium text-slate-800">{k}:</span> {String(v)}
-            </span>
-          ))}
+export function MessageResult({ result }: { result: MessageActionResponse }) {
+  const params = Object.entries(result.params);
+  const hasFooter = params.length > 0 || result.confidence > 0;
+
+  return (
+    <article className="rounded-[24px] bg-white p-6 shadow-[0_10px_40px_-12px_rgba(15,23,42,0.12)] sm:p-7">
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-[22px]">
+            {formatIntentTitle(result.intent)}
+          </h3>
+          <IntentVerifiedBadge success={result.success} />
         </div>
+        <p className="max-w-prose text-[15px] leading-[1.65] text-slate-500">
+          {result.explanation}
+        </p>
+      </header>
+
+      {hasFooter && (
+        <footer className="mt-8 flex flex-wrap items-center justify-between gap-5">
+          {params.length > 0 ? (
+            <dl className="flex flex-wrap items-center gap-x-7 gap-y-3">
+              {params.map(([key, value]) => (
+                <div key={key} className="flex items-center gap-2.5">
+                  <FieldIcon field={key} className="text-slate-400" />
+                  <dd className="text-base font-bold text-slate-900">{String(value)}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <span />
+          )}
+          <ConfidencePill value={result.confidence} />
+        </footer>
       )}
 
       {!result.success && result.error && (
-        <p className="text-xs text-red-500">{result.error}</p>
+        <p className="mt-6 rounded-2xl bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-600">
+          {result.error}
+        </p>
       )}
-    </div>
+    </article>
   );
 }

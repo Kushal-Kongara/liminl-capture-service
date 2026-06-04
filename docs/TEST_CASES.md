@@ -82,6 +82,18 @@ Manual test cases for the Liminl Capture Service. Run against `http://localhost:
 - `profile.skills` not empty if visible
 - `follow_up_questions` has 2–3 questions referencing specific profile facts (not generic)
 - `current_company` is NOT populated from education badges or sidebar content
+- `profile.avatar_url` is present when the header profile photo is clearly visible in the screenshot
+
+---
+
+### TC-P1b — Profile photo cropped out of screenshot
+
+**Input:** A LinkedIn screenshot where the circular header avatar is not visible (banner-only or avatar cut off).
+
+**Expected:**
+- Analysis may still succeed for text fields
+- `profile.avatar_url` is omitted
+- UI shows initials fallback in profile results header
 
 ---
 

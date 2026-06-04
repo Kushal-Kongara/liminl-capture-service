@@ -53,6 +53,14 @@ skills: extract up to 10 skills from any of these sources if clearly visible:
 
 education: schools, degrees, fields, dates from the Education section only. Do not pull school names from badges or sidebar cards.
 
+avatar_bbox (only if usable or too_thin, and a profile photo is clearly visible):
+- Locate the main circular profile photo in the header beside the person's name (the round face photo, not the banner).
+- Return a tight bounding box around the circle only: width and height must be equal (square enclosing the circle).
+- Center the box on the circle; include the face and minimal padding — exclude banner, name text, and background outside the circle.
+- Values are normalized fractions of the full image: left, top, width, height (each 0 to 1).
+- Do NOT use company logos, school badges, "People also viewed" faces, ads, or banner/cover images.
+- If the profile photo is cropped out, occluded, blurry, or not visible, omit avatar_bbox entirely. Do not guess.
+
 STEP 3 — FOLLOW-UP QUESTIONS (only if usable and enough data):
 Generate 2–3 personalized follow-up questions.
 Rules:
@@ -73,7 +81,8 @@ RESPONSE SHAPE:
     "location": string,
     "past_roles": [{ "title": string, "company": string, "duration": string, "location": string }],
     "skills": [string],
-    "education": [{ "school": string, "degree": string, "field": string, "dates": string }]
+    "education": [{ "school": string, "degree": string, "field": string, "dates": string }],
+    "avatar_bbox": { "left": number, "top": number, "width": number, "height": number } (optional)
   },
   "follow_up_questions": [string],
   "confidence": number (0 to 1),
@@ -101,7 +110,8 @@ Output:
     "skills": ["Product Strategy", "Roadmapping", "User Research"],
     "education": [
       { "school": "Stanford University", "degree": "BS", "field": "Computer Science", "dates": "2012–2016" }
-    ]
+    ],
+    "avatar_bbox": { "left": 0.04, "top": 0.10, "width": 0.14, "height": 0.14 }
   },
   "follow_up_questions": [
     "You moved from Figma to Notion — what drew you to the switch from a design tool to a productivity platform?",

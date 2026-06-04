@@ -13,8 +13,9 @@ export function CopyButton({ data }: { data: unknown }) {
 
   return (
     <button
+      type="button"
       onClick={handleCopy}
-      className="rounded px-2 py-0.5 text-xs text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+      className="rounded-md px-2 py-0.5 text-xs text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-200"
     >
       {copied ? "Copied!" : "Copy"}
     </button>

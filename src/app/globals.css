@@ -3,11 +3,13 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary: #106bf0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -22,7 +24,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
 @media (max-height: 750px) and (min-width: 1024px) {
@@ -77,6 +79,300 @@ body {
   }
   .hero-short-adjust .grid {
     gap: 1rem !important;
+  }
+}
+
+@keyframes graphNodeEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes graphConnectorEnter {
+  from {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes graphFlowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes graphFlowDot {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 8px);
+    opacity: 0;
+  }
+}
+
+@keyframes captureGraphPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 107, 240, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(16, 107, 240, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 107, 240, 0);
+  }
+}
+
+.graph-flow-light .graph-flow-line {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    rgba(16, 107, 240, 0.55),
+    transparent
+  );
+}
+
+.graph-flow-light .graph-flow-line-vertical {
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(16, 107, 240, 0.55),
+    transparent
+  );
+}
+
+.graph-flow-light .graph-flow-dot {
+  background-color: #106bf0;
+}
+
+@keyframes captureResultsPulse {
+  0% {
+    border-top-color: #35b894;
+  }
+  100% {
+    border-top-color: rgb(241 245 249);
+  }
+}
+
+.graph-node-enter {
+  animation: graphNodeEnter 0.45s ease-out both;
+}
+
+.graph-node-enter-slow {
+  animation: graphNodeEnter 1s ease-out both;
+}
+
+.graph-connector-enter {
+  animation: graphConnectorEnter 0.5s ease-out both;
+  transform-origin: left center;
+}
+
+.graph-connector-enter-slow {
+  animation: graphConnectorEnter 0.7s ease-out both;
+  transform-origin: left center;
+}
+
+.graph-flow-line {
+  background-size: 200% 100%;
+  animation: graphFlowShimmer 1.2s ease-out 1 forwards;
+}
+
+@keyframes graphFlowShimmer {
+  0% {
+    background-position: 100% 0;
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    background-position: -100% 0;
+    opacity: 0.4;
+  }
+}
+
+.graph-flow-dot {
+  animation: graphFlowDot 1.4s ease-out 1 forwards;
+}
+
+.graph-flow-line-vertical {
+  background-size: 100% 200%;
+  animation: graphFlowShimmerVertical 1.2s ease-out 1 forwards;
+}
+
+@keyframes graphFlowShimmerVertical {
+  0% {
+    background-position: 0 100%;
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 0 -100%;
+    opacity: 0.4;
+  }
+}
+
+.capture-graph-pulse {
+  animation: captureGraphPulse 1.2s ease-out 1;
+}
+
+.capture-results-pulse {
+  animation: captureResultsPulse 1.5s ease-out 1;
+}
+
+/* LinkedIn screenshot scan */
+.profile-screenshot-frame {
+  line-height: 0;
+}
+
+.profile-screenshot-scanning {
+  box-shadow: 0 0 0 1px rgba(16, 107, 240, 0.15);
+}
+
+.profile-scan-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.12) 0%,
+    transparent 18%,
+    transparent 82%,
+    rgba(15, 23, 42, 0.18) 100%
+  );
+}
+
+.profile-scan-grid {
+  background-image: linear-gradient(
+      rgba(16, 107, 240, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(16, 107, 240, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(180deg, black 0%, black 85%, transparent 100%);
+}
+
+@keyframes profileScanBeam {
+  0% {
+    top: -2%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    top: 102%;
+    opacity: 0;
+  }
+}
+
+.profile-scan-beam {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 107, 240, 0.2) 15%,
+    #106bf0 35%,
+    #35b894 50%,
+    #106bf0 65%,
+    rgba(16, 107, 240, 0.2) 85%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 12px 2px rgba(16, 107, 240, 0.55),
+    0 0 28px 6px rgba(53, 184, 148, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.4);
+  animation: profileScanBeam 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.profile-scan-beam::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -20px;
+  height: 40px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(16, 107, 240, 0.12),
+    transparent
+  );
+  pointer-events: none;
+}
+
+@keyframes profileScanShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(120%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+.profile-scan-shimmer {
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 58%
+  );
+  animation: profileScanShimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes profileScanPulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+.profile-scan-pulse-dot {
+  animation: profileScanPulseDot 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph-node-enter,
+  .graph-node-enter-slow,
+  .graph-connector-enter,
+  .graph-connector-enter-slow,
+  .graph-flow-line,
+  .graph-flow-dot,
+  .capture-graph-pulse,
+  .capture-results-pulse,
+  .profile-scan-beam,
+  .profile-scan-shimmer,
+  .profile-scan-pulse-dot {
+    animation: none;
   }
 }
 

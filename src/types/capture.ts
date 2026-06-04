@@ -12,20 +12,34 @@ export interface EducationItem {
   dates?: string;
 }
 
+/** Normalized 0–1 bounding box from vision model (stripped before API response). */
+export interface AvatarBbox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface ProfileData {
+  name?: string;
+  headline?: string;
+  current_role?: string;
+  current_company?: string;
+  location?: string;
+  past_roles: ProfileRole[];
+  skills: string[];
+  education: EducationItem[];
+  /** Set by server after cropping; JPEG data URL. */
+  avatar_url?: string;
+  /** Present in raw model JSON only; removed before client response. */
+  avatar_bbox?: AvatarBbox;
+}
+
 export interface ProfileAnalysisResponse {
   success: boolean;
   is_linkedin_profile: boolean;
   usability: "usable" | "blurry" | "cropped" | "not_linkedin" | "too_thin" | "unknown";
-  profile: {
-    name?: string;
-    headline?: string;
-    current_role?: string;
-    current_company?: string;
-    location?: string;
-    past_roles: ProfileRole[];
-    skills: string[];
-    education: EducationItem[];
-  };
+  profile: ProfileData;
   follow_up_questions: string[];
   confidence: number;
   explanation: string;
