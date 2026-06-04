@@ -24,3 +24,61 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@media (max-height: 750px) and (min-width: 1024px) {
+  .hero-short-adjust h1 {
+    font-size: 3rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 1rem !important;
+  }
+  .hero-short-adjust h1 span {
+    font-size: 1.6rem !important;
+    margin-top: 0.5rem !important;
+  }
+  .hero-short-adjust p {
+    font-size: 0.95rem !important;
+    margin-bottom: 1.25rem !important;
+    line-height: 1.5 !important;
+  }
+  .hero-short-adjust a {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+}
+
+@media (max-height: 600px) and (min-width: 1024px) {
+  .hero-short-adjust h1 {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.35rem !important;
+  }
+  .hero-short-adjust h1 span {
+    font-size: 1.15rem !important;
+    margin-top: 0.2rem !important;
+    line-height: 1.2 !important;
+  }
+  .hero-short-adjust p {
+    font-size: 0.8rem !important;
+    line-height: 1.35 !important;
+    margin-bottom: 0.5rem !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero-short-adjust a {
+    padding-top: 0.45rem !important;
+    padding-bottom: 0.45rem !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    font-size: 0.8rem !important;
+  }
+  .hero-short-adjust .grid {
+    gap: 1rem !important;
+  }
+}
+
+
+

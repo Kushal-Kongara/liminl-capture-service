@@ -3,9 +3,9 @@ import type { MessageActionResponse } from "@/types/capture";
 
 export function MessageResult({ result }: { result: MessageActionResponse }) {
   return (
-    <div className="rounded-lg border border-gray-100 bg-gray-50 p-4 space-y-2">
+    <div className="rounded-lg border border-slate-100 bg-slate-50 p-4 space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-blue-700">
+        <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-[#106bf0]">
           {result.intent}
         </span>
         <div className="flex items-center gap-2">
@@ -29,9 +29,9 @@ export function MessageResult({ result }: { result: MessageActionResponse }) {
           {Object.entries(result.params).map(([k, v]) => (
             <span
               key={k}
-              className="rounded border border-gray-200 bg-white px-2 py-0.5 text-xs text-gray-600"
+              className="rounded border border-slate-200 bg-white px-2 py-0.5 text-xs text-slate-600"
             >
-              <span className="font-medium text-gray-800">{k}:</span> {String(v)}
+              <span className="font-medium text-slate-800">{k}:</span> {String(v)}
             </span>
           ))}
         </div>

@@ -27,7 +27,7 @@ export function EnrichedContextPreview({
 
   return (
     <details>
-      <summary className="cursor-pointer text-xs text-gray-400 hover:text-gray-600">
+      <summary className="cursor-pointer text-xs text-slate-400 hover:text-slate-600">
         Enriched context preview
       </summary>
       <JsonBlock data={enrichedContext} />

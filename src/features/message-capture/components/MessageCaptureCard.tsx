@@ -38,14 +38,14 @@ export function MessageCaptureCard() {
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 className="mb-1 text-lg font-semibold text-gray-900">Message Capture</h2>
-      <p className="mb-4 text-sm text-gray-500">
+    <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm">
+      <h2 className="mb-1 text-lg font-bold text-slate-800">Message Capture</h2>
+      <p className="mb-4 text-sm text-slate-500">
         Turn a short message into a structured action.
       </p>
 
       <textarea
-        className="w-full resize-none rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-400"
+        className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900 placeholder-slate-400 focus:border-[#106bf0] focus:outline-none focus:ring-1 focus:ring-[#106bf0]"
         rows={3}
         placeholder={`"I met Sarah from Stripe" or "add Chicago to my search"`}
         value={message}
@@ -60,7 +60,7 @@ export function MessageCaptureCard() {
           <button
             key={ex}
             onClick={() => setMessage(ex)}
-            className="rounded-full border border-gray-200 bg-white px-2.5 py-0.5 text-xs text-gray-500 transition-colors hover:border-blue-300 hover:text-blue-600"
+            className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs text-slate-500 transition-colors hover:border-[#106bf0]/40 hover:text-[#106bf0]"
           >
             {ex}
           </button>
@@ -70,7 +70,7 @@ export function MessageCaptureCard() {
       <button
         onClick={handleSubmit}
         disabled={loading || !message.trim()}
-        className="mt-3 w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-3 w-full rounded-full bg-[#106bf0] px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-600 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Analyzing…" : "Analyze Message"}
       </button>
@@ -82,7 +82,7 @@ export function MessageCaptureCard() {
       )}
 
       {!result && !fetchError && !loading && (
-        <p className="mt-4 text-xs text-gray-400">
+        <p className="mt-4 text-xs text-slate-400">
           Results will show intent, extracted params, confidence, and a graph preview.
         </p>
       )}
@@ -94,7 +94,7 @@ export function MessageCaptureCard() {
             <GraphPreview edges={result.graph_preview.edges} />
           )}
           <details>
-            <summary className="cursor-pointer text-xs text-gray-400 hover:text-gray-600">
+            <summary className="cursor-pointer text-xs text-slate-400 hover:text-slate-600">
               Raw JSON
             </summary>
             <JsonBlock data={result} />

@@ -63,16 +63,16 @@ export function ProfileUploadCard() {
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 className="mb-1 text-lg font-semibold text-gray-900">
+    <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-sm">
+      <h2 className="mb-1 text-lg font-bold text-slate-800">
         LinkedIn Profile Screenshot
       </h2>
-      <p className="mb-4 text-sm text-gray-500">
+      <p className="mb-4 text-sm text-slate-500">
         Upload a screenshot to extract structured profile data.
       </p>
 
       <div
-        className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-200 bg-gray-50 p-6 transition-colors hover:border-blue-300 hover:bg-blue-50"
+        className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 p-6 transition-colors hover:border-[#106bf0]/40 hover:bg-blue-50/60"
         onClick={() => inputRef.current?.click()}
       >
         <input
@@ -91,7 +91,7 @@ export function ProfileUploadCard() {
         ) : (
           <>
             <svg
-              className="mb-2 h-8 w-8 text-gray-300"
+              className="mb-2 h-8 w-8 text-slate-300"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -103,20 +103,20 @@ export function ProfileUploadCard() {
                 d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
               />
             </svg>
-            <p className="text-sm text-gray-500">Tap to upload or choose photo</p>
-            <p className="mt-1 text-xs text-gray-400">JPEG, PNG, WebP — max 10 MB</p>
+            <p className="text-sm text-slate-500">Tap to upload or choose photo</p>
+            <p className="mt-1 text-xs text-slate-400">JPEG, PNG, WebP — max 10 MB</p>
           </>
         )}
       </div>
 
       {file && (
-        <p className="mt-2 truncate text-xs text-gray-400">{file.name}</p>
+        <p className="mt-2 truncate text-xs text-slate-400">{file.name}</p>
       )}
 
       <button
         onClick={handleSubmit}
         disabled={loading || !file}
-        className="mt-3 w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-3 w-full rounded-full bg-[#106bf0] px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-600 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Analyzing…" : "Analyze Screenshot"}
       </button>
@@ -128,7 +128,7 @@ export function ProfileUploadCard() {
       )}
 
       {!result && !fetchError && !loading && (
-        <p className="mt-4 text-xs text-gray-400">
+        <p className="mt-4 text-xs text-slate-400">
           Results will show name, role, skills, education, and suggested follow-up
           questions.
         </p>
@@ -162,7 +162,7 @@ export function ProfileUploadCard() {
           </div>
 
           <details>
-            <summary className="cursor-pointer text-xs text-gray-400 hover:text-gray-600">
+            <summary className="cursor-pointer text-xs text-slate-400 hover:text-slate-600">
               Raw JSON
             </summary>
             <JsonBlock data={result} />
