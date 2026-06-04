@@ -169,7 +169,7 @@ export function ProfileUploadCard() {
               type="button"
               onClick={openFilePicker}
               disabled={loading}
-              className="inline-flex w-full max-w-md items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-primary/30 hover:bg-blue-50 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:min-w-[200px]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-primary/30 hover:bg-blue-50 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:max-w-md sm:min-w-[200px]"
             >
               <svg
                 className="h-4 w-4"

@@ -116,15 +116,18 @@ export function MessageCaptureCard() {
         </div>
       </div>
       <p className="mt-1.5 text-xs text-slate-400">
-        Tap the mic to speak instead of typing.{" "}
-        <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px]">
-          ⌘/Ctrl
-        </kbd>{" "}
-        +{" "}
-        <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px]">
-          Enter
-        </kbd>{" "}
-        to analyze
+        <span>Tap the mic to speak instead of typing.</span>
+        <span className="hidden sm:inline">
+          {" "}
+          <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px]">
+            ⌘/Ctrl
+          </kbd>{" "}
+          +{" "}
+          <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px]">
+            Enter
+          </kbd>{" "}
+          to analyze
+        </span>
       </p>
 
       <div className="mt-4">
@@ -137,7 +140,7 @@ export function MessageCaptureCard() {
               key={ex}
               type="button"
               onClick={() => setMessage(ex)}
-              className="rounded-full border border-blue-100/60 bg-blue-50 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:border-primary/30 hover:bg-blue-100/60"
+              className="max-w-full rounded-full border border-blue-100/60 bg-blue-50 px-3 py-1.5 text-left text-xs font-medium text-primary transition-colors hover:border-primary/30 hover:bg-blue-100/60"
             >
               {ex}
             </button>

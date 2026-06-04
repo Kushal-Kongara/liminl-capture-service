@@ -343,7 +343,7 @@ export function GraphFlowPreview({
   if (edges.length === 0 && nodes.length === 0) return null;
 
   const { orderedNodes, orderedEdges } = orderGraphPath(nodes, edges, companyLabels);
-  const useVertical = orderedNodes.length > 3;
+  const useVertical = orderedNodes.length >= 3;
 
   return (
     <div
@@ -362,7 +362,7 @@ export function GraphFlowPreview({
       />
 
       <div className="relative z-10">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="mb-4 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
             Relationship flow
           </p>

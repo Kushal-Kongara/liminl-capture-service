@@ -100,16 +100,16 @@ export function FollowUpQuestions({
                   value={qs.draft}
                   onChange={(e) => updateQuestion(i, { draft: e.target.value })}
                 />
-                <div className="flex justify-end gap-2">
+                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                   <button
                     type="button"
                     onClick={() => updateQuestion(i, { skipped: true })}
-                    className="rounded-full px-3 py-1.5 text-xs font-medium text-slate-400 transition-colors hover:bg-white hover:text-slate-600"
+                    className="rounded-full px-3 py-2.5 text-xs font-medium text-slate-400 transition-colors hover:bg-white hover:text-slate-600 sm:py-1.5"
                   >
                     Skip
                   </button>
                   <PrimaryButton
-                    className="!w-auto px-4 py-1.5 text-xs"
+                    className="w-full px-4 py-2.5 text-xs sm:!w-auto sm:py-1.5"
                     onClick={() =>
                       updateQuestion(i, {
                         savedAnswer: qs.draft.trim() || null,

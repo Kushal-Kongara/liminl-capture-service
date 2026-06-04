@@ -88,8 +88,8 @@ export function ProfileResult({ result }: { result: ProfileAnalysisResponse }) {
 
       {result.success && result.is_linkedin_profile && (
         <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-          <div className="border-b border-slate-100 bg-primary/5 px-4 py-5 sm:px-6">
-            <div className="flex items-start gap-4">
+          <div className="border-b border-slate-100 bg-primary/5 px-4 py-4 sm:px-6 sm:py-5">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
               {result.profile.avatar_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img

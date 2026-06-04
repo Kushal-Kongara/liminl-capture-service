@@ -49,7 +49,7 @@ export function MessageResult({ result }: { result: MessageActionResponse }) {
   const hasFooter = params.length > 0 || result.confidence > 0;
 
   return (
-    <article className="rounded-[24px] bg-white p-6 shadow-[0_10px_40px_-12px_rgba(15,23,42,0.12)] sm:p-7">
+    <article className="rounded-[24px] bg-white p-4 shadow-[0_10px_40px_-12px_rgba(15,23,42,0.12)] sm:p-6 lg:p-7">
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <h3 className="text-xl font-bold tracking-tight text-slate-900 sm:text-[22px]">
@@ -63,13 +63,15 @@ export function MessageResult({ result }: { result: MessageActionResponse }) {
       </header>
 
       {hasFooter && (
-        <footer className="mt-8 flex flex-wrap items-center justify-between gap-5">
+        <footer className="mt-6 flex flex-col gap-4 sm:mt-8 sm:flex-row sm:items-center sm:justify-between">
           {params.length > 0 ? (
-            <dl className="flex flex-wrap items-center gap-x-7 gap-y-3">
+            <dl className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-7">
               {params.map(([key, value]) => (
-                <div key={key} className="flex items-center gap-2.5">
-                  <FieldIcon field={key} className="text-slate-400" />
-                  <dd className="text-base font-bold text-slate-900">{String(value)}</dd>
+                <div key={key} className="flex min-w-0 max-w-full items-center gap-2.5">
+                  <FieldIcon field={key} className="shrink-0 text-slate-400" />
+                  <dd className="min-w-0 truncate text-base font-bold text-slate-900">
+                    {String(value)}
+                  </dd>
                 </div>
               ))}
             </dl>

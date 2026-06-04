@@ -162,7 +162,7 @@ export function AnalyzeButtonRow({
 }) {
   return (
     <div
-      className={`mt-4 flex flex-wrap items-center justify-center gap-3 ${className}`}
+      className={`mt-4 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center ${className}`}
     >
       {children}
     </div>

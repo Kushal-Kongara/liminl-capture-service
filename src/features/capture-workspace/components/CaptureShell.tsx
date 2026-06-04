@@ -110,7 +110,7 @@ export function CaptureShell() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold transition-all ${
+                className={`flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold transition-all ${
                   activeTab === item.id
                     ? "bg-primary text-white shadow-sm shadow-blue-500/20"
                     : "border border-slate-200 bg-white text-slate-500"
@@ -123,14 +123,14 @@ export function CaptureShell() {
           </div>
           <Link
             href="/"
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-primary/30 hover:text-primary"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-primary/30 hover:text-primary"
           >
             {BACK_ARROW}
             Home
           </Link>
         </div>
 
-        <main className="flex-1 overflow-y-auto bg-white py-4 sm:py-6 lg:py-8">
+        <main className="flex-1 overflow-y-auto bg-white py-4 pb-6 sm:py-6 lg:py-8">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-16">
             <div className={activeTab === "message" ? "block" : "hidden"}>
               <MessageCaptureCard />
