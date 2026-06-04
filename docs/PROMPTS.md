@@ -1,14 +1,6 @@
 # Prompts
 
-Document all Claude prompt templates used by this service.
-
-## Template Format
-
-Each entry includes:
-- **Name** — identifier used in `src/prompts/`
-- **Purpose** — what this prompt does
-- **Inputs** — variables injected at runtime
-- **Expected output** — shape of the response
+Claude prompt templates used by the Liminl Capture Service.
 
 ---
 
@@ -16,11 +8,13 @@ Each entry includes:
 
 **File:** `src/prompts/messagePrompt.ts`
 
-**Purpose:** Converts a natural language user message into a structured JSON action.
+**Used by:** `POST /api/message`
 
-**Inputs:** User message string (passed as `user` turn content)
+**Purpose:** Converts a short natural language message into a typed structured action.
 
-**Expected output:**
+**Input:** User message passed as the `user` turn. No injected variables — the message is the full input.
+
+**Output shape:**
 ```json
 {
   "success": boolean,
@@ -28,17 +22,21 @@ Each entry includes:
   "params": { "name": "...", "company": "...", "context": "..." },
   "confidence": 0.0–1.0,
   "explanation": "short plain-English summary",
-  "graph_preview": { "nodes": [], "edges": [] }
+  "graph_preview": {
+    "nodes": [{ "type": "person|company", "label": "..." }],
+    "edges": [{ "from": "...", "to": "...", "type": "..." }]
+  }
 }
 ```
 
 **Prompt strategy:**
-- Strict JSON-only output — no markdown, no prose
-- Explicit intent list; no other values accepted
-- Context extraction: interaction signals (met, had coffee, referred by, etc.) captured in `params.context`
-- Graph preview: person/company nodes + `works_at` and `user -> person` edges when context is present
-- No hallucination: fields omitted if not present in message
-- Graceful unknown: gibberish or unclear input returns `intent: "unknown"`, `success: false`
+
+- **Strict JSON only** — no markdown fences, no prose, no explanation outside the JSON object
+- **Fixed intent list** — only the six defined intents are accepted; anything else maps to `unknown`
+- **Context extraction** — interaction signals in the message (`met`, `had coffee`, `referred by`, `spoke with`, etc.) are extracted into `params.context`; omitted if not present
+- **Graph preview** — for contact messages, generates person and company nodes, a `works_at` edge, and a `user → person` edge using the context signal as the edge type
+- **No hallucination** — fields not present in the message are omitted; model is explicitly instructed not to invent names, companies, or locations
+- **Graceful unknown** — gibberish or uninterpretable input returns `intent: "unknown"`, `success: false`, with a clear error
 
 ---
 
@@ -46,11 +44,13 @@ Each entry includes:
 
 **File:** `src/prompts/profilePrompt.ts`
 
-**Purpose:** Analyzes a LinkedIn profile screenshot (image) and extracts structured profile data with personalized follow-up questions.
+**Used by:** `POST /api/profile`
 
-**Inputs:** Base64-encoded image passed as an `image` content block; fixed text prompt `"Analyze this LinkedIn profile screenshot."`
+**Purpose:** Analyzes a LinkedIn profile screenshot image and returns structured profile data with personalized follow-up questions.
 
-**Expected output:**
+**Input:** Base64-encoded image as an `image` content block + fixed text `"Analyze this LinkedIn profile screenshot."` No injected variables.
+
+**Output shape:**
 ```json
 {
   "success": boolean,
@@ -62,21 +62,36 @@ Each entry includes:
     "current_role": "...",
     "current_company": "...",
     "location": "...",
-    "past_roles": [],
-    "skills": [],
-    "education": []
+    "past_roles": [{ "title": "...", "company": "...", "duration": "...", "location": "..." }],
+    "skills": ["..."],
+    "education": [{ "school": "...", "degree": "...", "field": "...", "dates": "..." }]
   },
-  "follow_up_questions": [],
+  "follow_up_questions": ["..."],
   "confidence": 0.0–1.0,
   "explanation": "..."
 }
 ```
 
 **Prompt strategy:**
-- Strict JSON-only output — no markdown, no prose
-- Two-phase approach: usability check first, then data extraction
-- No hallucination: any field not clearly visible in the image is omitted
-- Usability classification before extraction — avoids hallucinating data from bad images
-- Personalized follow-up questions: must reference specific facts (company names, role transitions, skills); generic questions disallowed
-- Too-thin profiles: follow_up_questions returns `[]` with explanation
-- Graceful failure cases: blurry, cropped, non-LinkedIn, and unknown images all return clean structured responses with empty arrays
+
+- **Strict JSON only** — no markdown fences, no prose outside the JSON object
+- **Two-phase approach** — usability check runs before extraction; Claude classifies image quality first, then extracts data only if usable. Prevents hallucinating data from blurry or non-LinkedIn images.
+- **No hallucination** — any field not clearly visible in the image is omitted or returned as an empty string/array; model is explicitly instructed not to guess
+- **Strict sourcing rules for `current_company`** — must come from the headline or a current/active Experience entry. Explicitly blocked: education badges, school logos, sidebar cards, "People also viewed", recommendations, ads, profile URL, and metadata sections
+- **Strict sourcing rules for `skills`** — extracted from the Skills section, headline, About section, or experience descriptions. Not inferred from sidebar content, ads, or unrelated page elements
+- **Personalized follow-up questions** — must reference specific facts from the profile (company names, role transitions, skills, education). Generic questions ("What are your career goals?") are explicitly disallowed
+- **Too-thin profiles** — if the profile lacks enough background for meaningful questions, `follow_up_questions` returns `[]` with an explanation
+- **Graceful failure cases** — blurry, cropped, non-LinkedIn, and unknown images all return `success: false` with a clear `error` and empty arrays; no partial or invented data
+
+**`success` field rules:**
+
+| usability | success |
+|-----------|---------|
+| `usable` | `true` |
+| `too_thin` | `true` |
+| `not_linkedin` | `false` |
+| `blurry` | `false` |
+| `cropped` | `false` |
+| `unknown` | `false` |
+
+The API route also enforces these rules with a normalization step after parsing, so a prompt regression cannot accidentally return `success: true` for an unusable image.
