@@ -3,11 +3,41 @@
 import { useState, useRef } from "react";
 import type { MessageActionResponse, ProfileAnalysisResponse } from "@/types/capture";
 
+const EXAMPLE_MESSAGES = [
+  "I met Sarah from Stripe",
+  "add Chicago to my search",
+  "had coffee with Sarah, she's at Stripe now",
+];
+
+function CopyButton({ data }: { data: unknown }) {
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopy() {
+    await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  return (
+    <button
+      onClick={handleCopy}
+      className="rounded px-2 py-0.5 text-xs text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+    >
+      {copied ? "Copied!" : "Copy"}
+    </button>
+  );
+}
+
 function JsonBlock({ data }: { data: unknown }) {
   return (
-    <pre className="mt-2 overflow-x-auto rounded-lg bg-gray-900 p-4 text-xs leading-5 text-green-300 font-mono">
-      {JSON.stringify(data, null, 2)}
-    </pre>
+    <div className="mt-2">
+      <div className="mb-1 flex justify-end">
+        <CopyButton data={data} />
+      </div>
+      <pre className="overflow-x-auto rounded-lg bg-gray-900 p-4 text-xs leading-5 text-green-300 font-mono">
+        {JSON.stringify(data, null, 2)}
+      </pre>
+    </div>
   );
 }
 
@@ -69,6 +99,18 @@ function MessageSection() {
         }}
       />
 
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {EXAMPLE_MESSAGES.map((ex) => (
+          <button
+            key={ex}
+            onClick={() => setMessage(ex)}
+            className="rounded-full border border-gray-200 bg-white px-2.5 py-0.5 text-xs text-gray-500 transition-colors hover:border-blue-300 hover:text-blue-600"
+          >
+            {ex}
+          </button>
+        ))}
+      </div>
+
       <button
         onClick={handleSubmit}
         disabled={loading || !message.trim()}
@@ -80,6 +122,12 @@ function MessageSection() {
       {fetchError && (
         <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-600">
           {fetchError}
+        </p>
+      )}
+
+      {!result && !fetchError && !loading && (
+        <p className="mt-4 text-xs text-gray-400">
+          Results will show intent, extracted params, confidence, and a graph preview.
         </p>
       )}
 
@@ -253,6 +301,12 @@ function ProfileSection() {
         </p>
       )}
 
+      {!result && !fetchError && !loading && (
+        <p className="mt-4 text-xs text-gray-400">
+          Results will show name, role, skills, education, and suggested follow-up questions.
+        </p>
+      )}
+
       {result && (
         <div className="mt-4 space-y-3">
           <div
@@ -400,7 +454,7 @@ function ProfileSection() {
 export default function Home() {
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         <header className="mb-8">
           <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
             Liminl Capture Service
@@ -414,6 +468,10 @@ export default function Home() {
           <MessageSection />
           <ProfileSection />
         </div>
+        <p className="mt-8 text-center text-xs text-gray-400">
+          Inputs are processed on request. Uploaded screenshots are analyzed in memory
+          and are not stored by this trial service.
+        </p>
       </div>
     </div>
   );
