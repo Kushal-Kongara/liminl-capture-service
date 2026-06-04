@@ -4,6 +4,8 @@ A standalone AI capture service that turns messy user messages and LinkedIn prof
 
 Built as a trial project to explore Claude-powered data extraction for the Liminl onboarding flow.
 
+Live link: https://liminl.vercel.app/
+
 ---
 
 ## Features
