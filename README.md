@@ -16,6 +16,8 @@ Live link: https://liminl.vercel.app/
 - **Graceful handling of bad inputs** — blurry images, non-LinkedIn screenshots, unclear messages, and thin profiles all return clean structured error responses
 - **Mobile-responsive web interface** — works on phone for on-the-go capture
 
+GitHub workflow practice branch
+
 ---
 
 ## Tech Stack
